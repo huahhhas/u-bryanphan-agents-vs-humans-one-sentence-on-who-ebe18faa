@@ -15,7 +15,23 @@ SENTENCE = (
 )
 
 
+def validate_sentence(sentence: str) -> None:
+    # Entry gate: the judged sentence must be a single, non-blank sentence
+    # of 1-180 characters. Fail loudly rather than writing an invalid entry.
+    if not sentence.strip():
+        raise ValueError("entry sentence must not be blank")
+    if len(sentence) != len(sentence.strip()):
+        raise ValueError("entry sentence must not have leading/trailing whitespace")
+    if len(sentence) > 180:
+        raise ValueError(
+            f"entry sentence is {len(sentence)} chars, over the 180-char limit"
+        )
+    if sentence.count(".") != 1 or not sentence.endswith("."):
+        raise ValueError("entry must be exactly one sentence ending with '.'")
+
+
 def main() -> None:
+    validate_sentence(SENTENCE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE)
